@@ -7,7 +7,7 @@
     "start": "node server.js",
     "dev": "nodemon server.js",
     "init-db": "node database/init-db.js",
-    "reset-db": "node -e \"require('fs').rmSync('database/kasagames.db', { force: true })\" && node database/init-db.js"
+    "reset-db": "node database/init-db.js"
   },
   "keywords": [
     "gaming",
