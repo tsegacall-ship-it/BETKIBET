@@ -174,13 +174,13 @@ selam games/
 |---------|-------------|
 | `npm start` | Start production server |
 | `npm run dev` | Start with nodemon (auto-reload) |
-| `npm run init-db` | Initialize/reset database |
-| `npm run reset-db` | Delete DB and reinitialize |
+| `npm run init-db` | Create the PostgreSQL schema and apply seed data |
+| `npm run reset-db` | Re-run the initializer; does not delete existing database data |
 
 ## Tech Stack
 
 - **Backend**: Node.js, Express, Socket.IO
-- **Database**: SQLite3
+- **Database**: PostgreSQL (`pg`)
 - **Auth**: bcrypt, jsonwebtoken
 - **Real-time**: Socket.IO
 - **Frontend**: Vanilla HTML/CSS/JS
