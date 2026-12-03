@@ -73,19 +73,6 @@ INSERT INTO bingo_bonus_layout_settings
     (id, page_max_width, card_min_width, card_min_height, tv_width, tv_height)
 VALUES (1, 1440, 165, 224, 280, 245) ON CONFLICT DO NOTHING;
 
-CREATE TABLE IF NOT EXISTS bingo_bonus_wallet_ledger (
-    id SERIAL PRIMARY KEY,
-    user_id INTEGER NOT NULL,
-    bonus_id INTEGER NOT NULL,
-    reward_type TEXT NOT NULL,
-    amount REAL NOT NULL,
-    wallet_before REAL NOT NULL,
-    wallet_after REAL NOT NULL,
-    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES users(id),
-    FOREIGN KEY (bonus_id) REFERENCES bingo_bonuses(id)
-);
-
 CREATE TABLE IF NOT EXISTS wallet_exchange_ledger (
     id SERIAL PRIMARY KEY,
     user_id INTEGER NOT NULL,
@@ -439,6 +426,19 @@ CREATE TABLE IF NOT EXISTS bingo_bonuses (
     expires_at DATE NOT NULL,
     claimed_at TIMESTAMPTZ,
     created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS bingo_bonus_wallet_ledger (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER NOT NULL,
+    bonus_id INTEGER NOT NULL,
+    reward_type TEXT NOT NULL,
+    amount REAL NOT NULL,
+    wallet_before REAL NOT NULL,
+    wallet_after REAL NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (bonus_id) REFERENCES bingo_bonuses(id)
 );
 
 CREATE TABLE IF NOT EXISTS bingo_bonus_claims (
