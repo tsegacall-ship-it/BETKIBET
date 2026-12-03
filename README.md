@@ -17,6 +17,13 @@ when it starts. The separate `npm run init-db` command is retained for the
 legacy `database/kasagames.db` schema; it does not initialize the live server
 database.
 
+## Vercel API deployment
+
+The root `api/` directory contains one serverless entrypoint. Express routes and
+shared API modules are loaded from `api-modules/` through that function.
+Vercel's serverless function does not provide the persistent Socket.IO
+connections or in-memory game timers used by the standalone Node server.
+
 ## Optional Redis and media storage
 
 Redis is used only as a short-lived cache for public promotions, banner slides,
