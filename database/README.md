@@ -1,9 +1,8 @@
 # Legacy Platform Database
 
-Legacy SQLite schema retained for compatibility. The main server uses
-`database/kasa_games.db` through `database/db.js`; this guide and
-`database/init-db.js` refer to the separate `database/kasagames.db` database.
-Do not use the legacy initializer to prepare or reset the live server database.
+This document contains historical SQLite instructions. The current server and
+`database/init-db.js` use PostgreSQL through `pg` and `DATABASE_URL`; the
+initializer does not create, delete, or reset a local SQLite database file.
 
 ## Database Structure
 
@@ -35,18 +34,16 @@ Install Node.js and SQLite3:
 npm install sqlite3
 ```
 
-### Initialize Database
+### Current PostgreSQL Initializer
 
-Run the initialization script:
+Set `DATABASE_URL` to the PostgreSQL database to initialize, then run:
 
 ```bash
 node database/init-db.js
 ```
 
-This will:
-- Create the database file `kasagames.db`
-- Create all tables with proper schema
-- Insert seed data for testing
+This creates missing tables from `schema.sql` and applies `seed.sql`. It does
+not delete or reset existing PostgreSQL data.
 
 ### Database File
 
